@@ -1,5 +1,4 @@
-
-version <- "0.2.0"
+version <- "0.3.0"
 releasepath <- "/Volumes/bwh-sleepepi-nsrr-staging/20230418-klerman-fdcsr/nsrr-prep/_releases"
 
 library(readxl)
@@ -89,7 +88,7 @@ df_clean <- df_combined |>
 
 ##release only these studies for now: 
 df_clean_release <- df_clean |>
-  filter(study_code %in% c("DX", "GX", "MX", "XX"))
+  filter(study_code %in% c("DX", "GX", "MX", "XX", "W"))
 
 write.csv(df_clean_release, file.path(releasepath, paste0(version, "/fdcsr-dataset-", version, ".csv")), na = "", row.names = F)
 
